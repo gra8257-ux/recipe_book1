@@ -11,6 +11,32 @@
              alt="Книга рецептов">
     </div>
 
+    <!-- Поиск -->
+    <div>
+
+        <form action="{{ url_for('index') }}" method="GET">
+
+            {% if category %}
+                <input type="hidden" name="category" value="{{ category }}">
+            {% endif %}
+
+            <input type="text"
+                   name="search"
+                   placeholder="введите название рецепта"
+                   value="{{ search }}">
+
+            <button type="submit">Найти</button>
+
+        </form>
+
+        {% if search %}
+            <a href="{{ url_for('index', category=category) }}">
+                Очистить
+            </a>
+        {% endif %}
+
+    </div>
+
     <!-- Катеории -->
     <div>
         <a href="{{ url_for('index') }}">все</a>
@@ -44,7 +70,11 @@
 
         {% else %}
 
-        <p>Пока рецептов нет</p>
+        {% if search %}
+            <p>По запросу "{{ search }}" ничего не найдено</p>
+        {% else %}
+            <p>Пока рецептов нет</p>
+        {% endif %}
 
         {% endfor %}
 

@@ -15,17 +15,21 @@ from uuid import uuid4
 def index():
 
     category = request.args.get('category')
+    search = request.args.get('search', '').strip()
+
+    query = db.select(Recipe).where(
+        Recipe.status == "Опубликован"
+    )
 
     if category:
-        recipes = db.session.scalars(
-        db.select(Recipe).where(Recipe.status == "Опубликован", Recipe.category == category)
-    ).all()
-    else:
-        recipes = db.session.scalars(
-        db.select(Recipe).where(Recipe.status == "Опубликован")
-    ).all()
+        query = query.where(Recipe.category == category)
 
-    return render_template("home.html", recipes=recipes, categories=CATEGORIES)
+    if search:
+        query = query.where(Recipe.title.ilike(f"%{search}%"))
+
+    recipes = db.session.scalars(query).all()
+
+    return render_template("home.html", recipes=recipes, categories=CATEGORIES, search=search, category=category)
 
 
 # Страница просмотра отдельного рецепта
