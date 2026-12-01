@@ -1133,3 +1133,13 @@ body {
 .register-link a:hover {
     color: var(--red-dark);
 }
+/* Сообщение, если рецептов нет */
+.empty-recipes {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    color: var(--red);
+    font-family: "Veles", serif;
+    font-size: 26px;
+    padding: 60px 20px;
+}
