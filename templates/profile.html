@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h1 class="center-title">Мой профиль</h1>
+
+    <!-- Информация о пользователе -->
+    <div class="profile-info">
+        <h2>Личные данные</h2>
+
+        <p>
+            <strong>Логин:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Электронная почта:</strong>
+            {{ user.email }}
+        </p>
+
+        <!-- Добавление рецепта доступно из профиля -->
+         </div>
+
+    <!-- Кнопка добавления рецепта под блоком -->
+    <div class="add-recipe-button">
+        <a href="{{ url_for('add_recipe') }}" class="primary">
+            Добавить рецепт
+        </a>
+    </div>
+
+    <!-- Список рецептов пользователя -->
+    <h2 class="profile-subtitle">Мои рецепты</h2>
+
+    {% if recipes %}
+
+    <div class="recipe-grid">
+
+        {% for recipe in recipes %}
+
+        <div class="recipe-item">
+
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}"
+               class="recipe-card">
+
+                {% if recipe.image %}
+                    <img src="{{ url_for('static', filename=recipe.image) }}"
+                         alt="{{ recipe.title }}">
+                {% endif %}
+
+            </a>
+
+            <h3 class="recipe-name">{{ recipe.title }}</h3>
+
+            <!-- Статус рецепта -->
+            <p class="recipe-status">
+                Статус:
+                {% if recipe.status == "Опубликован" %}
+                    Опубликован
+                {% else %}
+                    На рассмотрении
+                {% endif %}
+            </p>
+
+            <!-- Удаление рецепта -->
+            <form method="POST"
+                  action="{{ url_for('delete_recipe', recipe_id=recipe.id) }}"
+                  onsubmit="return confirm('Вы действительно хотите удалить этот рецепт?');">
+
+                <button type="submit" class="btn-delete">
+                    Удалить рецепт
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+        <p>Вы пока не добавили ни одного рецепта.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+```

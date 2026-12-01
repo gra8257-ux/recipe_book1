@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 style="text-align: center; margin-bottom: 30px; color: #c34245;">
+    Админ-панель
+</h1>
+
+<!-- Вывод сообщений об успехе/ошибке -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<p class="{{ category }}" style="text-align: center;">{{ message }}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="admin-container" style="display: flex; gap: 30px; max-width: 1200px; margin: 0 auto; padding: 20px;">
+
+    <!-- Вкладка 1: Все пользователи -->
+    <div class="admin-column" style="flex: 1; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+        <h2>Все пользователи ({{ users|length }})</h2>
+        <ul style="list-style: none; padding: 0;">
+            {% for user in users %}
+                <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #ddd;">
+                    <div>
+                        <strong>{{ user.username }}</strong> ({{ user.email }})
+                        {% if user.is_admin %} <span style="color: red;">[Админ]</span> {% endif %}
+                    </div>
+                    <!-- Кнопку удаления можно оставить, так как мы удалили её из общего доступа -->
+                    <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" style="margin: 0;">
+                        <button type="submit" style="background: #d9534f; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Удалить</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Вкладка 2: Рецепты на рассмотрении -->
+    <div class="admin-column" style="flex: 1; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+        <h2>Рецепты на рассмотрении ({{ recipes|length }})</h2>
+        
+        {% if recipes %}
+            <ul style="list-style: none; padding: 0;">
+                {% for recipe in recipes %}
+                    <li style="padding: 15px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>{{ recipe.title }}</strong><br>
+                            <small>Автор: {{ recipe.user.username if recipe.user else 'Неизвестен' }}</small>
+                        </div>
+                        <div>
+                            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}" target="_blank" style="margin-right: 10px;">Посмотреть</a>
+                            <form method="POST" action="{{ url_for('approve_recipe', recipe_id=recipe.id) }}" style="display: inline;">
+                                <button type="submit" style="background: #5cb85c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Одобрить</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Нет рецептов, ожидающих проверки.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{{ url_for('index') }}" class="back-link">Вернуться на главную</a>
+</div>
+
+{% endblock %}

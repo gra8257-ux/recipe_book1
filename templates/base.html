@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Книга рецептов</title>
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Небольшие стили для иконки пользователя -->
+    <style>
+        /* Красные разделители между пунктами меню */
+        .nav-divider {
+            display: block;
+    width: 3px;
+    min-width: 3px;
+    max-width: 3px;
+    height: 18px;
+    background-color: #c34245;
+    border-radius: 50px;
+    flex: 0 0 3px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Расстояние между элементами меню */
+        }
+        .user-icon {
+            font-size: 24px;
+            text-decoration: none;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+        .user-icon:hover {
+            background-color: rgba(0, 0, 0, 0.1); /* Подсветка при наведении */
+        }
+        .btn-logout {
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .btn-logout:hover {
+            opacity: 0.7;
+        }
+        /* Стиль для кнопки админа */
+        .admin-link {
+            color: #d9534f; /* Красный цвет */
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .admin-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site">
+
+    <!-- Шапка сайта -->
+    <header class="topbar">
+
+        <h1 class="logo">Книга рецептов</h1>
+
+        <nav class="nav">
+
+    <a href="{{ url_for('index') }}">Главная</a>
+
+    {% if current_user.is_authenticated %}
+
+        <span class="nav-divider"></span>
+
+        {% if current_user.is_admin %}
+            <a href="{{ url_for('admin_panel') }}" class="admin-link">
+                Админ-панель
+            </a>
+
+            <span class="nav-divider"></span>
+        {% endif %}
+
+     <a href="{{ url_for('profile') }}"
+   class="user-icon"
+   title="Мой профиль ({{ current_user.username }})">
+
+    <svg viewBox="0 0 40 40"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <!-- Круг -->
+        <circle cx="20" cy="20" r="18"/>
+
+        <!-- Мордочка и ушки -->
+        <path d="M10 17 L11 9 L17 13
+                 Q20 12 23 13 L29 9 L30 17
+                 Q33 27 20 30 Q7 27 10 17Z"/>
+
+        <!-- Глазки -->
+        <circle cx="16" cy="20" r="1" fill="currentColor"/>
+        <circle cx="24" cy="20" r="1" fill="currentColor"/>
+
+        <!-- Носик -->
+        <path d="M19 23 L21 23 L20 24.5Z" fill="currentColor"/>
+
+        <!-- Усы -->
+        <path d="M14 23 L8 22 M14 25 L9 26
+                 M26 23 L32 22 M26 25 L31 26"/>
+    </svg>
+</a>
+
+        <span class="nav-divider"></span>
+
+        <form method="POST"
+              action="{{ url_for('logout') }}"
+              style="margin: 0;">
+            <button type="submit" class="btn-logout">Выйти</button>
+        </form>
+
+    {% else %}
+
+        <span class="nav-divider"></span>
+
+        <a href="{{ url_for('login') }}">Вход</a>
+
+        <span class="nav-divider"></span>
+
+        <a href="{{ url_for('register') }}">Регистрация</a>
+
+    {% endif %}
+
+</nav>
+
+    </header>
+
+    <!-- Содержимое страницы -->
+    <main class="page-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <!-- Красный баннер на главной странице -->
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='cinnabons/hero1.png') }}"
+             alt="Книга рецептов">
+    </div>
+
+    <!-- Поиск -->
+    <div class="catalog-search">
+        <form action="{{ url_for('index') }}" method="GET">
+            {% if category %}
+            <input type="hidden" name="category" value="{{ category }}">
+            {% endif %}
+
+            <input type="text"
+                   name="search"
+                   placeholder="Введите название рецепта"
+                   value="{{ search }}">
+
+            <button type="submit" class="search-button" aria-label="Найти">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round">
+                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                    <path d="m16 16 5 5"/>
+                </svg>
+            </button>
+        </form>
+
+        {% if search %}
+        <a class="clear-search" href="{{ url_for('index', category=category) }}">
+            Очистить поиск
+        </a>
+        {% endif %}
+    </div>
+
+   <!-- Категории -->
+<div class="catalog-categories">
+
+    <div class="category-item">
+        <a href="{{ url_for('index') }}">Все</a>
+    </div>
+
+    {% for c in categories %}
+    <div class="category-item">
+        <span class="category-divider"></span>
+        <a href="{{ url_for('index', category=c) }}">{{ c }}</a>
+    </div>
+    {% endfor %}
+
+</div>
+
+
+    <!-- Каталог рецептов -->
+    <div class="recipe-grid">
+
+        {% for recipe in recipes %}
+
+        <div class="recipe-item">
+
+            <!-- Красная карточка с фотографией -->
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}"
+               class="recipe-card">
+
+                {% if recipe.image %}
+                <img src="{{ url_for('static', filename=recipe.image) }}"
+                     alt="{{ recipe.title }}">
+                {% endif %}
+
+            </a>
+
+            <!-- Название под карточкой -->
+            <h3 class="recipe-name">{{ recipe.title }}</h3>
+
+        </div>
+
+        {% else %}
+
+        {% if search %}
+        <p>По запросу "{{ search }}" ничего не найдено</p>
+        {% else %}
+        <p>Пока рецептов нет</p>
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+    <!-- Переключение страниц -->
+    {% if pagination.pages > 1 %}
+    <div class="pagination">
+    <p class="pagination-title">Перелистнуть страницы:</p>
+
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('index', page=pagination.prev_num, category=category, search=search) }}">
+            Назад
+        </a>
+        {% endif %}
+
+        {% for page_num in pagination.iter_pages() %}
+        {% if page_num %}
+        {% if page_num == pagination.page %}
+        <strong>{{ page_num }}</strong>
+        {% else %}
+        <a href="{{ url_for('index', page=page_num, category=category, search=search) }}">
+            {{ page_num }}
+        </a>
+        {% endif %}
+        {% else %}
+        <span>...</span>
+        {% endif %}
+        {% endfor %}
+
+        {% if pagination.has_next %}
+        <a href="{{ url_for('index', page=pagination.next_num, category=category, search=search) }}">
+            Вперёд
+        </a>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

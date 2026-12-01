@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-box">
+
+    <h2>Регистрация</h2>
+
+    <!-- Сообщения Flask (об ошибках или успехе) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Форма регистрации -->
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <input
+                type="text"
+                name="username"
+                placeholder="Имя пользователя"
+                required
+        >
+
+        <input
+                type="email"
+                name="email"
+                placeholder="Электронная почта"
+                required
+        >
+
+        <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+        >
+
+        <button type="submit" class="primary">
+            Зарегистрироваться
+        </button>
+
+    </form>
+
+    <p>
+        Уже есть аккаунт?
+        <a href="{{ url_for('login') }}">Войти</a>
+    </p>
+
+</div>
+
+<a class="back-link" href="{{ url_for('index') }}">
+    Вернуться на главную
+</a>
+
+{% endblock %}

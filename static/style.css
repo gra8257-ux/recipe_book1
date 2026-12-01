@@ -1,0 +1,1135 @@
+
+/* =========================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+   ========================================= */
+
+/* Для удобного расчёта размеров элементов */
+* {
+    box-sizing: border-box;
+}
+
+/* Основные цвета сайта */
+:root {
+    --red: #c34245;
+    --red-dark: #b83b3f;
+    --paper: #ffffff;
+    --text: #292323;
+    --muted: #777;
+    --gray: #dedede;
+    --green: #55b51d;
+    --orange: #f2a12e;
+}
+
+
+/* =========================================
+   2. ПОДКЛЮЧЕНИЕ ШРИФТОВ
+   ========================================= */
+
+/* Шрифт Brevis */
+@font-face {
+    font-family: "Brevis";
+    src: url("/static/fonts/ofont.ru_Brevis.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Шрифт Veles */
+@font-face {
+    font-family: "Veles";
+    src: url("/static/fonts/ofont.ru_Veles.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* =========================================
+   3. ОСНОВНЫЕ ЭЛЕМЕНТЫ САЙТА
+   ========================================= */
+
+/* Общий вид страницы */
+body {
+    margin: 0;
+    background: #f4f1ee;
+    color: var(--text);
+    font-family: "Comic Sans MS", "Segoe Print", cursive;
+}
+
+/* Убираем подчёркивание у ссылок */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Наследование шрифта кнопками и полями */
+button,
+input {
+    font: inherit;
+}
+
+/* Общий контейнер сайта */
+.site {
+    width: min(100%, 1440px);
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+}
+
+/* Отступы основного содержимого */
+.page-content {
+    padding: 28px 4% 55px;
+}
+
+/* Общий заголовок по центру */
+.center-title {
+    text-align: center;
+    font-size: 25px;
+    font-weight: normal;
+    margin: 5px 0 24px;
+}
+
+/* Приглушённый цвет текста */
+.muted {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   4. ШАПКА САЙТА
+   ========================================= */
+
+/* Верхняя панель */
+.topbar {
+    min-height: 75px;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border-bottom: 1px solid #f0e5e3;
+    position: relative;
+}
+
+/* Название сайта */
+.logo {
+    margin: 0;
+    color: var(--red);
+    font-family: "Brevis", serif;
+    font-size: clamp(22px, 2.3vw, 32px);
+    font-weight: normal;
+    text-align: center;
+}
+
+/* Навигационное меню */
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 18px;
+    color: var(--red);
+    font-size: 14px;
+    position: absolute;
+    right: 4%;
+}
+
+/* Шрифт и оформление пунктов меню */
+.nav,
+.nav a,
+.nav .btn-logout {
+    font-family: "Veles", serif !important;
+    font-weight: normal !important;
+    text-decoration: none !important;
+}
+
+/* Убираем подчёркивание при наведении */
+.nav a:hover,
+.nav .btn-logout:hover {
+    text-decoration: none !important;
+}
+
+/* Красные вертикальные разделители меню */
+.nav .nav-divider {
+    display: block;
+    width: 2px;
+    min-width: 2px;
+    max-width: 2px;
+    height: 18px;
+    flex: 0 0 2px;
+    background: var(--red);
+    border-radius: 50px;
+    padding: 0;
+    margin: 0;
+    transform: scaleX(1.3);
+}
+
+
+/* =========================================
+   5. КНОПКИ
+   ========================================= */
+
+/* Основная красная кнопка */
+.primary {
+    border: 0;
+    border-radius: 3px;
+    background: var(--red);
+    color: white;
+    padding: 11px 22px;
+    cursor: pointer;
+}
+
+/* Цвет кнопки при наведении */
+.primary:hover {
+    background: var(--red-dark);
+}
+
+
+/* =========================================
+   6. ГЛАВНАЯ СТРАНИЦА И БАННЕР
+   ========================================= */
+
+/* Красный баннер */
+.hero {
+    min-height: 270px;
+    padding: 25px 5% 110px;
+    text-align: center;
+    color: white;
+    background: var(--red);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Заголовок баннера */
+.hero h2 {
+    margin: 0 0 8px;
+    font-size: clamp(25px, 3vw, 42px);
+}
+
+/* Текст баннера */
+.hero p {
+    margin: 0 auto;
+    max-width: 520px;
+    font-size: 13px;
+}
+
+/* Изображение на главной странице */
+.hero-image {
+    width: calc(100% + 8%);
+    margin: -28px -4% 0;
+    padding: 0;
+}
+
+/* Размер изображения баннера */
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================================
+   7. ПОИСК
+   ========================================= */
+
+/* Старый вариант поиска */
+.search-wrap {
+    display: flex;
+    width: min(650px, 90%);
+    margin: 18px auto;
+    border: 1px solid var(--red);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.search-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 12px 18px;
+    outline: none;
+}
+
+.search-wrap button {
+    border: 0;
+    background: var(--red);
+    color: white;
+    padding: 0 20px;
+    cursor: pointer;
+}
+
+/* Новый блок поиска на главной */
+.catalog-search {
+    margin: 35px auto 25px;
+    max-width: 550px;
+}
+
+/* Расположение поля и кнопки */
+.catalog-search form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Поле ввода поиска */
+.catalog-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 18px;
+    border: 1px solid #e3babb;
+    border-radius: 25px;
+    outline: none;
+    font-size: 15px;
+    color: var(--red);
+    background: white;
+}
+
+/* Подсказка внутри поиска */
+.catalog-search input::placeholder {
+    color: #c98284;
+    opacity: 1;
+}
+
+/* Оформление поля при нажатии */
+.catalog-search input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 6px rgba(195, 66, 69, 0.2);
+}
+
+/* Кнопка поиска с лупой */
+.catalog-search .search-button {
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    cursor: pointer;
+}
+
+/* Размер значка лупы */
+.search-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* Наведение на кнопку поиска */
+.catalog-search .search-button:hover {
+    background: var(--red-dark);
+}
+
+/* Ссылка очистки поиска */
+.clear-search {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--red);
+    text-decoration: none;
+}
+
+
+/* =========================================
+   8. КАТЕГОРИИ РЕЦЕПТОВ
+   ========================================= */
+
+/* Расположение категорий по центру */
+.catalog-categories {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 25px auto 35px;
+}
+
+/* Ссылки категорий */
+.catalog-categories a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 16px;
+    color: var(--red);
+    text-decoration: none;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* Наведение на категорию */
+.catalog-categories a:hover {
+    color: var(--red-dark);
+}
+
+/* Вертикальные разделители одинакового размера */
+.category-divider {
+    display: inline-block;
+    width: 2px;
+    height: 17px;
+    min-width: 2px;
+    flex: 0 0 2px;
+    padding: 0;
+    margin: 0;
+    background-color: var(--red);
+    border-radius: 10px;
+}
+
+/* Старый вариант категорий */
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 12px auto 34px;
+}
+
+.categories a {
+    color: var(--red);
+    padding: 5px 17px;
+    border-right: 1px solid var(--red);
+    font-size: 13px;
+}
+
+.categories a:last-child {
+    border: 0;
+}
+/* Группа: разделитель и категория */
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* =========================================
+   9. КАРТОЧКИ РЕЦЕПТОВ
+   ========================================= */
+
+/* Расположение рецептов — три карточки в ряд */
+/* Расположение рецептов — три карточки в ряд */
+.recipe-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+/* Расположение содержимого карточки */
+.recipe-item {
+    text-align: center;
+}
+
+/* Красная карточка с фотографией */
+.recipe-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 0.72;
+    background: var(--red);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(80, 40, 40, 0.12);
+    transition: 0.25s;
+}
+
+/* Небольшой эффект при наведении */
+.recipe-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Фотография внутри карточки */
+.recipe-card img {
+    width: 75%;
+    height: 75%;
+    object-fit: cover;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+/* Название рецепта под карточкой */
+.recipe-name {
+    margin: 14px 0 0;
+    color: var(--red);
+    font-family: "Veles", serif;
+    font-size: 24px;
+    font-weight: normal;
+    text-align: center;
+}
+
+
+/* =========================================
+   10. ПАГИНАЦИЯ — ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+   ========================================= */
+
+/* Общий блок переключения страниц */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px auto;
+}
+
+/* Надпись над номерами страниц */
+.pagination-title {
+    flex-basis: 100%;
+    width: 100%;
+    text-align: center;
+    color: var(--red);
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+/* Номера страниц, многоточие и ссылки */
+.pagination a,
+.pagination strong,
+.pagination span:not(.pagination-title) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--red);
+    text-decoration: none;
+}
+
+/* Текущая выбранная страница */
+.pagination strong {
+    background: var(--red);
+    color: white;
+    font-weight: normal;
+}
+
+/* Наведение на номер страницы */
+.pagination a:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* =========================================
+   11. СТРАНИЦА РЕГИСТРАЦИИ И ВХОДА
+   ========================================= */
+
+/* Общий блок формы */
+.auth-box {
+    width: min(430px, 95%);
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Заголовок формы */
+.auth-box h2 {
+    font-size: 27px;
+    font-weight: normal;
+    margin: 15px 0 22px;
+}
+
+/* Поля ввода */
+.auth-box input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin: 16px 0;
+    border: 0;
+    border-radius: 10px;
+    background: #eee;
+    padding: 12px;
+    outline-color: var(--red);
+}
+
+/* Кнопка отправки формы */
+.auth-box .primary {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+/* Текст под формой */
+.auth-box p {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+/* Ссылки формы */
+.auth-box a {
+    color: var(--red);
+}
+
+
+/* =========================================
+   12. СООБЩЕНИЯ ОБ УСПЕХЕ И ОШИБКАХ
+   ========================================= */
+
+/* Общие настройки сообщений */
+.success,
+.error {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* Сообщение об успехе */
+.success {
+    color: #286d16;
+    background: #e7f5df;
+}
+
+/* Сообщение об ошибке */
+.error {
+    color: #a52c30;
+    background: #fde8e8;
+}
+
+
+/* =========================================
+   13. СПИСОК ПОЛЬЗОВАТЕЛЕЙ
+   ========================================= */
+
+/* Общий блок пользователей */
+.users-section {
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+/* Заголовок списка */
+.users-section h3 {
+    text-align: center;
+    font-weight: normal;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+/* Список пользователей */
+.users-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* Отдельный пользователь */
+.users-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 16px;
+    margin: 10px 0;
+    background: #f4f1ee;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* Кнопка удаления */
+.btn-delete {
+    border: 0;
+    border-radius: 5px;
+    padding: 7px 12px;
+    color: white;
+    background: #d34b4b;
+    cursor: pointer;
+}
+
+/* Наведение на удаление */
+.btn-delete:hover {
+    background: #b83b3f;
+}
+
+/* Ссылка назад */
+.back-link {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    color: var(--red);
+}
+
+
+/* =========================================
+   14. СТРАНИЦА ОТДЕЛЬНОГО РЕЦЕПТА
+   ========================================= */
+
+/* Описание рецепта */
+.recipe-description {
+    text-align: center;
+    color: var(--muted);
+    margin: -12px auto 25px;
+    max-width: 650px;
+}
+
+/* Две колонки страницы рецепта */
+.recipe-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px 1% 30px;
+}
+
+/* Красные блоки рецепта */
+.detail-panel {
+    background: var(--red);
+    border-radius: 45px;
+    padding: 25px;
+    min-height: 400px;
+    color: white;
+}
+
+/* Заголовки блоков рецепта */
+.detail-panel h2 {
+    text-align: center;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 0 0 20px;
+}
+
+/* Контейнер фотографии */
+.recipe-image-placeholder {
+    width: 100%;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f8eeee;
+}
+
+/* Фотография рецепта */
+.recipe-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+/* Время, порции, калорийность и категория */
+.detail-meta {
+    text-align: center;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* Белый блок ингредиентов */
+.ingredients-box {
+    background: white;
+    color: var(--red);
+    border-radius: 25px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+}
+
+/* Отступы ингредиентов */
+.ingredients-box li {
+    margin: 9px 0;
+}
+
+/* Заголовок способа приготовления */
+.detail-panel h3 {
+    font-size: 19px;
+    font-weight: normal;
+}
+
+/* Список шагов приготовления */
+.steps-list {
+    padding-left: 25px;
+    line-height: 1.7;
+}
+
+/* Отступы между шагами */
+.steps-list li {
+    margin-bottom: 12px;
+}
+
+/* Название конкретного рецепта */
+.recipe-title {
+    color: var(--red);
+    font-family: "Brevis", serif;
+    font-weight: normal;
+}
+
+
+/* =========================================
+   15. ФОРМА ДОБАВЛЕНИЯ РЕЦЕПТА
+   ========================================= */
+
+/* Заголовок страницы */
+.add-recipe-title {
+    text-align: center;
+    color: var(--red);
+    font-family: "Brevis", serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 15px 0 35px;
+}
+
+/* Общий размер и положение формы */
+.add-recipe-form {
+    width: min(650px, 95%);
+    margin: 0 auto;
+}
+
+/* Расположение полей формы */
+.add-recipe-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+/* Названия полей */
+.add-recipe-form .form-group > label {
+    color: var(--red);
+    font-size: 16px;
+}
+
+/* Поля ввода и выпадающий список */
+.add-recipe-form .text-input,
+.add-recipe-form .text-textarea {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #eadada;
+    border-radius: 14px;
+    background: #f8f5f3;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--red);
+}
+
+/* Высота обычных полей */
+.add-recipe-form .text-input {
+    height: 48px;
+}
+
+/* Поля для ингредиентов и шагов */
+.add-recipe-form .text-textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+/* Подсказки внутри полей */
+.add-recipe-form input::placeholder,
+.add-recipe-form textarea::placeholder {
+    color: #c98284;
+    opacity: 1;
+}
+
+/* Блок загрузки фотографии */
+.photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Красная кнопка со скрепкой */
+.photo-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    padding: 0;
+    background: var(--red);
+    color: white !important;
+    border-radius: 12px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* Иконка скрепки */
+.paperclip-icon {
+    width: 38px;
+    height: 38px;
+    color: white;
+    transform: rotate(-35deg);
+    transition: transform 0.2s;
+}
+
+/* Анимация скрепки при наведении */
+.photo-button:hover .paperclip-icon {
+    transform: rotate(-45deg) scale(1.08);
+}
+
+/* Изменение цвета кнопки при наведении */
+.photo-button:hover {
+    background: var(--red-dark);
+}
+
+/* Скрытое поле загрузки */
+.none {
+    display: none;
+}
+
+/* Название выбранной фотографии */
+#file-name {
+    color: var(--red);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Блок кнопки отправки рецепта */
+.add-recipe-submit {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* Кнопка отправки рецепта */
+.add-recipe-submit .primary {
+    min-width: 220px;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   16. АДМИН-ПАНЕЛЬ
+   ========================================= */
+
+/* Красный цвет текста админ-панели */
+.admin-container,
+.admin-container * {
+    color: var(--red);
+}
+
+
+/* =========================================
+   17. ЛИЧНЫЙ ПРОФИЛЬ
+   ========================================= */
+
+/* Общий контейнер профиля */
+.profile-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Блок с личными данными */
+.profile-info {
+    background: #f8f5f3;
+    border: 1px solid #eadada;
+    border-radius: 25px;
+    padding: 25px 35px;
+    margin: 25px auto 40px;
+    text-align: left;
+}
+
+/* Заголовок личных данных */
+.profile-info h2 {
+    color: var(--red);
+    font-weight: normal;
+    margin-top: 0;
+}
+
+/* Логин и электронная почта */
+.profile-info p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Все надписи профиля красные */
+.profile-container,
+.profile-container * {
+    color: var(--red);
+}
+
+/* Кнопка добавления рецепта внутри блока, если используется */
+.profile-info .primary {
+    display: inline-block;
+    margin-top: 12px;
+    border-radius: 12px;
+    color: white !important;
+}
+
+/* Заголовок «Мои рецепты» */
+.profile-subtitle {
+    color: var(--red);
+    font-family: "Brevis", serif;
+    font-weight: normal;
+    text-align: center;
+    font-size: 25px;
+    margin: 35px 0 20px;
+}
+
+/* Сообщение, если рецептов пока нет */
+.profile-container > p {
+    text-align: center;
+}
+
+/* Кнопка добавления рецепта под блоком */
+.add-recipe-button {
+    text-align: center;
+    margin: -20px 0 40px;
+}
+
+/* Белая надпись на кнопке */
+.add-recipe-button .primary {
+    display: inline-block;
+    color: white !important;
+}
+
+
+/* =========================================
+   18. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    /* Шапка сайта на телефоне */
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Меню на телефоне */
+    .nav {
+        position: static;
+        gap: 12px;
+    }
+
+    /* Одна карточка рецепта в ряд */
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Список пользователей на телефоне */
+    .users-list li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Высота баннера */
+    .hero {
+        min-height: 250px;
+    }
+
+    /* Одна колонка на странице рецепта */
+    .recipe-detail {
+        grid-template-columns: 1fr;
+    }
+
+    /* Закругления блоков рецепта */
+    .detail-panel {
+        border-radius: 30px;
+    }
+
+    /* Категории могут переноситься на новые строки */
+    .catalog-categories {
+        gap: 12px;
+    }
+
+    /* Поиск на телефоне */
+    .catalog-search {
+        width: 100%;
+    }
+
+    /* Уменьшаем промежутки пагинации */
+    .pagination {
+        gap: 6px;
+    }
+}
+.catalog-search {
+    text-align: center;
+}
+
+.clear-search {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    text-align: center;
+}
+/* Иконка профиля с котиком */
+.user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--red);
+    text-decoration: none;
+}
+
+.user-icon svg {
+    width: 36px;
+    height: 36px;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.user-icon:hover svg {
+    transform: scale(1.1);
+}
+/* Белый текст на кнопке удаления рецепта */
+.btn-delete {
+    color: white !important;
+}
+
+.btn-delete:hover {
+    color: white !important;
+}
+/* Красный цвет текста на странице регистрации */
+.auth-box,
+.auth-box h2,
+.auth-box p,
+.auth-box a {
+    color: var(--red);
+}
+
+/* Красный текст внутри полей */
+.auth-box input {
+    color: var(--red);
+}
+
+/* Светлые подсказки в полях */
+.auth-box input::placeholder {
+    color: #c98284;
+    opacity: 1;
+}
+
+/* Белая надпись на кнопке регистрации */
+.auth-box button.primary {
+    color: white !important;
+}
+/* Сообщение, если рецептов пока нет */
+.recipe-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.recipe-grid > p {
+    width: 100%;
+    text-align: center;
+    color: var(--red);
+    font-size: 18px;
+    margin: 40px auto;
+}
+/* Фоновый узор из маленьких синабонов */
+body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='rotate(-25 60 60)' fill='none' stroke='%23c34245' stroke-width='1.5' stroke-opacity='0.18'%3E%3Ccircle cx='60' cy='60' r='19'/%3E%3Cpath d='M60 41 C48 41 45 53 53 59 C60 65 72 59 69 51 C67 45 57 47 56 53 C55 58 63 60 65 55'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 120px 120px;
+    background-attachment: fixed;
+}
+/* Ссылка на регистрацию */
+.register-link {
+    color: var(--red);
+    font-weight: bold;
+    text-align: center;
+}
+
+.register-link a {
+    color: var(--red);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.register-link a:hover {
+    color: var(--red-dark);
+}

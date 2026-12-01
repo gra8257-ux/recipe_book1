@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h1 class="center-title recipe-title">{{ recipe.title }}</h1>
+
+<div class="recipe-detail">
+
+    <!-- Левая часть: информация о рецепте -->
+    <section class="detail-panel">
+
+        <h2>О рецепте</h2>
+
+        <div class="recipe-image-placeholder">
+            {% if recipe.image %}
+            <img src="{{ url_for('static', filename=recipe.image) }}" alt="{{ recipe.title }}">
+            {% else %}
+            <p>Фото отсутствует</p>
+            {% endif %}
+
+        </div>
+
+        <div class="detail-meta">
+            <p>⏱ Время приготовления: {{ recipe.time }}</p>
+            <p>🍴 Количество порций: {{ recipe.portions }}</p>
+            <p>🔥 Калорийность: {{ recipe.calories }}</p>
+            <p>Категория: {{ recipe.category }}</p>
+        </div>
+
+    </section>
+
+    <!--Правая часть: ингредиенты и приготовление-->
+    <section class="detail-panel">
+
+        <h2>Ингредиенты</h2>
+
+        <div class="ingredients-box">
+
+            <ul>
+                {% for ingredient in recipe.ingredients %}
+                <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <h3>Способ приготовления</h3>
+
+        <ol class="steps-list">
+            {% for step in recipe.steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+
+    </section>
+
+</div>
+
+<a class="back-link" href="{{ url_for('index') }}">
+    ← Вернуться к каталогу
+</a>
+
+{% endblock %}
